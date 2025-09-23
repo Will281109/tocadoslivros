@@ -1,0 +1,4 @@
+<!doctype html><meta charset=utf-8><title>MiniApp</title><body><h1>Mini App</h1><input id=chat placeholder='chat_id'><button onclick=load()>Carregar catálogo</button><div id=cat></div><script>
+async function load(){let cid=document.getElementById('chat').value;let r=await fetch('../admin/catalog.json.php');let d=await r.json();document.getElementById('cat').innerHTML=d.map(x=>`<div>${x.title}<button onclick="send(${x.id},'${cid}')">Enviar</button></div>`).join('');}
+async function send(id,cid){let r=await fetch('../api/send_telegram.php?catalog_id='+id+'&chat_id='+cid);let j=await r.json();alert(JSON.stringify(j));}
+</script>
